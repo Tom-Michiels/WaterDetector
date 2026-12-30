@@ -1,0 +1,32 @@
+# Local tools and accounts
+.DS_Store
+.claude/
+.codex/
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+*.log
+
+# ESP-IDF build products and installed components
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+*.elf
+*.map
+*.bin
+!bedroom_node/spraak.bin
+!Firmware/*/*_node.bin
+!Firmware/*/bootloader/bootloader.bin
+!Firmware/*/partition_table/partition-table.bin
+
+# Independent prototype, obsolete build and private local settings
+/enclosure_v3/
+/gateway_node/main/gateway_main.c
+/WaterDetector_vorige_print_42mm.3mf

@@ -1,0 +1,9 @@
+* text=auto
+*.stl binary
+*.3mf binary
+*.pdf binary
+*.bin binary
+*.wav binary
+*.mp3 binary
+*.png binary
+*.csv -text whitespace=cr-at-eol

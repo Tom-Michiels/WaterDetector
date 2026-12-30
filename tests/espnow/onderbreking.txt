@@ -1,0 +1,7 @@
+I (66139) gateway_node: RX seq=223 uv=152863 rssi=-82 status=4 mm=0 rising=0 alarm=0
+I (66619) gateway_node: RX seq=224 uv=153516 rssi=-81 status=4 mm=1 rising=0 alarm=0
+I (67099) gateway_node: RX seq=225 uv=152186 rssi=-80 status=4 mm=0 rising=0 alarm=0
+I (72139) gateway_node: RX seq=225 uv=152186 rssi=-80 status=0 mm=0 rising=0 alarm=0
+I (76939) gateway_node: RX seq=0 uv=151372 rssi=-77 status=4 mm=0 rising=0 alarm=0
+I (77419) gateway_node: RX seq=1 uv=153101 rssi=-77 status=4 mm=1 rising=0 alarm=0
+I (77899) gateway_node: RX seq=2 uv=149668 rssi=-77 status=4 mm=0 rising=0 alarm=0

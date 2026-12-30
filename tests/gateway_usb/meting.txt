@@ -1,0 +1,39 @@
+DIAG 1 START gateway RAM; active low 8/9, button 7, I2S 4/5/6
+DIAG 2 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 87 I2S GPIO4_BCLK_Hz=512102 GPIO5_WS_Hz=16003 GPIO6_data_rises=0 window_us=24995
+DIAG 87 READY GPIO7=1 presses=0 releases=0 mismatch=0
+DIAG 5087 READY GPIO7=1 presses=0 releases=0 mismatch=0
+DIAG 6132 PLAY 2tones frames=12800
+DIAG 6134 LED green=on red=off read_GPIO8=0 read_GPIO9=1 mismatches=0
+DIAG 6291 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=1930 window_us=24625
+DIAG 6675 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=1937 window_us=24625
+DIAG 6934 DONE 2tones sent_frames=12800/12800
+DIAG 8136 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 8638 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 9135 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 9637 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 10087 READY GPIO7=1 presses=0 releases=0 mismatch=0
+DIAG 10134 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 10636 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 11136 CYCLE_DONE
+DIAG 15091 READY GPIO7=1 presses=0 releases=0 mismatch=0
+DIAG 20091 READY GPIO7=1 presses=0 releases=0 mismatch=0
+DIAG 22681 BUTTON DOWN GPIO7=0 count=1
+DIAG 22681 PLAY 00_normaal frames=61120
+DIAG 22683 LED green=on red=off read_GPIO8=0 read_GPIO9=1 mismatches=0
+DIAG 22835 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=788 window_us=24625
+DIAG 23603 I2S GPIO4_BCLK_Hz=512162 GPIO5_WS_Hz=16000 GPIO6_data_rises=474 window_us=24625
+DIAG 24371 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=788 window_us=24625
+DIAG 24685 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 25095 READY GPIO7=0 presses=1 releases=0 mismatch=0
+DIAG 25139 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=854 window_us=24625
+DIAG 25187 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 25684 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 25907 I2S GPIO4_BCLK_Hz=512121 GPIO5_WS_Hz=16000 GPIO6_data_rises=2288 window_us=24625
+DIAG 26186 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 26502 DONE 00_normaal sent_frames=61120/61120
+DIAG 26596 BUTTON UP GPIO7=1 count=1
+DIAG 26683 LED green=off red=on read_GPIO8=1 read_GPIO9=0 mismatches=0
+DIAG 27185 LED green=off red=off read_GPIO8=1 read_GPIO9=1 mismatches=0
+DIAG 27685 CYCLE_DONE
+DIAG 30095 READY GPIO7=1 presses=1 releases=1 mismatch=0

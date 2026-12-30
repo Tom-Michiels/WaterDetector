@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterpeil · WaterDetector</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#102a47;background:#f0f5fa;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--blue:#1457c9;--muted:#526a80}
+body{max-width:880px;margin:auto;padding:26px 18px 48px}
+header,.row,.pair,summary,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px;flex-wrap:wrap}
+h1,h2,p,dl,dd{margin:0}h1{font-size:21px;letter-spacing:-.6px}
+h2{font-size:16px;font-weight:600}small,p,dt,output,#network,#limit{color:var(--muted);font-size:14px}
+svg{display:block;width:36px;height:36px;background:var(--blue);border-radius:11px;padding:5px}
+section,details{background:#fff;border:1px solid #dfe8f1;border-radius:17px;margin-top:12px;box-shadow:0 2px 6px #102f5504}
+section{padding:clamp(17px,4vw,32px);font-variant-numeric:tabular-nums}
+#state{font-size:14px;font-weight:600;color:#056955;background:#e4f8ef;padding:5px 12px;border-radius:16px}
+#state[data-kind=bad]{background:#ffebe8;color:#ad3023}
+#network[data-kind=bad]{color:#ad3023}
+#state[data-kind=wait]{background:#eef1f5;color:var(--muted)}
+#reading{font-size:clamp(43px,8vw,70px);letter-spacing:-.055em;font-weight:650;line-height:1.26}
+#reading{font-variant-numeric:tabular-nums;margin:10px 0 4px}
+#limit{display:block;color:#374f6a;margin-top:16px}
+#scale{display:flex;justify-content:space-between;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#scale span{position:relative;text-align:center}
+#scale span:before{content:"";position:absolute;left:50%;top:-9px;border-left:1px solid #96abc1;height:5px}
+#scale span:first-child:before{left:0}#scale span:last-child:before{left:100%}
+#diagnostics{border:0;border-top:1px solid #e3eaf3;border-radius:0;margin-top:18px}
+#diagnostics summary{font-weight:500;font-size:14px;color:var(--muted);padding:10px 0 0}
+#diagnostics dl{margin:10px 0 0;border:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+#calbox{border-radius:10px;margin:0;background:#f8fafc}
+#calbox summary{font-size:15px;padding:12px}
+#calbox>div{display:grid;gap:12px;padding:0 12px 14px}
+#mark{z-index:1}
+#limit strong{color:#102a47}
+#track{height:16px;border-radius:8px;background:#e9f1fb;margin:21px 0 11px;position:relative}
+#bar{height:100%;border-radius:8px;background:linear-gradient(90deg,#249adb,#1457c9);transition:width .25s;width:0}
+#bar.high{background:#cc4230}
+#mark{position:absolute;height:26px;top:-5px;border-right:2px solid #b74924}
+dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px;padding-top:20px;border-top:1px solid #e3eaf3;gap:14px}
+dd{font-weight:600;font-size:18px;margin-top:3px}
+summary{padding:18px 22px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--blue);font-size:21px}details[open] summary:after{content:"−"}
+form,.inside{padding:0 22px 22px;display:grid;gap:15px}
+label{display:block;font-size:14px;font-weight:500;min-width:0}
+.pair{align-items:flex-start}.pair>*{flex:1}
+input,select,button{font:inherit;border:1px solid #bdcede;border-radius:9px;padding:10px 12px}
+input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;color:inherit;background:white}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;vertical-align:middle;margin:0 7px 2px 0}
+button{color:white;background:var(--blue);cursor:pointer;border:none;font-weight:600;font-size:14px}
+button:disabled{opacity:.5;cursor:default}.light{background:#edf4fc;color:#154e9f}
+fieldset{padding:0;margin:0;border:0;display:grid;gap:14px;min-width:0}
+output:empty{display:none}output{overflow-wrap:anywhere}
+.line{overflow-wrap:anywhere}
+@media(max-width:550px){body{padding:16px 10px}.pair{flex-direction:column}.pair>*{width:100%}dl{grid-template-columns:1fr 1fr}dd{font-size:16px}.row{flex-wrap:wrap;gap:6px}#state{font-size:13px}#limit{font-size:12px}summary{padding:15px 16px}form,.inside{padding:0 16px 16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M16 3C14 6 10 10 10 13a6 6 0 0 0 12 0C22 10 18 6 16 3Z M3 23q3-2 6 0t6 0t6 0t7 0 M3 28q3-2 6 0t6 0t6 0t7 0"/></svg><h1>WaterDetector</h1></div>
+ <div id="network">Gateway zoeken…</div>
+</header>
+<main>
+<section>
+ <div class="row"><h2>Waterpeil</h2><span id="state" data-kind="wait" role="status">Meting ophalen…</span></div>
+ <div id="reading" aria-live="polite">—</div>
+ <p id="note">Wachten op de meetmodule.</p>
+ <div id="track"><div id="bar"></div><i id="mark" hidden></i></div>
+ <div id="scale" aria-label="Schaal van 0 tot 100 centimeter"><span>0 cm</span><span>25</span><span>50</span><span>75</span><span>100 cm</span></div>
+ <span id="limit"></span>
+ <details id="diagnostics"><summary>Meetgegevens en verbinding</summary>
+ <dl>
+  <div><dt>Lusstroom</dt><dd id="ma">—</dd></div>
+  <div><dt>GPIO3</dt><dd id="mv">—</dd></div>
+  <div><dt>Sensor · ESP-NOW</dt><dd id="radio">—</dd></div>
+  <div><dt>Thuiswifi</dt><dd id="wifiSignal">—</dd></div>
+ </dl>
+ </details>
+</section>
+<details id="alarm"><summary>Hoogwateralarm en kalibratie</summary>
+ <form id="levels">
+  <fieldset disabled>
+   <div class="pair">
+    <label>Alarm vanaf (cm)<input name="trip_cm" type="number" inputmode="numeric" min="1" max="100" step="1" required></label>
+    <label>Alarm uit bij (cm)<input name="reset_cm" type="number" inputmode="numeric" min="0" max="99" step="1" required></label>
+   </div>
+   <p>Het hoogwateralarm blijft actief tot het peil de onderste grens bereikt.</p>
+   <div>
+    <label><input type="checkbox" name="rise_enabled" aria-describedby="riseHelp">Ook waarschuwen bij snel stijgend water</label>
+    <p id="riseHelp">Vanaf 1 cm stijging in 30 seconden, ook onder de alarmgrens. Standaard uit.</p>
+   </div>
+   <input type="hidden" name="span_cm" value="100">
+   <details id="calbox"><summary>Sonde ijken voor 0 tot 100 cm</summary><div>
+    <p>Gebruik 0 voor de droge sonde. Vul voor het tweede ijkpunt de hoogte van het water boven het meetpunt in. Houd de sonde ongeveer 10 seconden stil.</p>
+    <label>Bekende hoogte (cm)<input id="reference" inputmode="decimal" placeholder="Bijvoorbeeld 20"></label>
+    <button id="calibrate" class="light" type="button">IJkpunt meten</button>
+    <div class="pair">
+     <label>Bij 0 cm (mV)<input name="empty_mv" type="number" min="120" max="220" step="0.001" required></label>
+     <label>Bij 100 cm (mV)<input name="full_mv" type="number" min="250" max="950" step="0.001" required></label>
+    </div>
+    <p>Controleer de berekende spanningen en kies onderaan Instellingen opslaan.</p>
+   </div></details>
+   <button type="submit">Instellingen opslaan</button>
+  </fieldset><output aria-live="polite"></output>
+ </form>
+</details>
+<details><summary>Wifi en netwerken</summary>
+ <div id="list" class="inside"></div>
+ <form id="wifi">
+  <div class="pair"><label>Netwerknaam<input name="ssid" required maxlength="32"></label><label>Wachtwoord<input name="password" type="password" maxlength="64" autocomplete="new-password"></label></div>
+  <button>Netwerk toevoegen</button><output></output>
+ </form>
+</details>
+<details><summary>Meldingen en e-mail</summary>
+ <form id="settings">
+  <fieldset disabled>
+   <p id="voiceHelp" hidden>Druk op de knop om de status te horen. De stem herhaalt een actief wateralarm elke minuut.</p>
+   <label><input name="buzzer_water" type="checkbox">Geluid bij hoog water</label>
+   <label><input name="buzzer_sensor_loss" type="checkbox">Geluid bij meetfout of verbroken sensorverbinding</label>
+   <label><input name="buzzer_wifi_loss" type="checkbox">Geluid bij wegvallen van wifi</label>
+   <label>E-mailadressen, gescheiden door komma’s<input name="email_recipients" maxlength="255"></label>
+   <div class="pair"><label>SMTP-server<input name="smtp_host" maxlength="95"></label><label>Poort<input name="smtp_port" type="number" min="1" max="65535" required></label></div>
+   <div class="pair"><label>Verbinding<select name="smtp_security"><option value="1">STARTTLS</option><option value="2">TLS / SMTPS</option><option value="0">Zonder TLS of aanmelding</option></select></label>
+   <label>Afzender<input name="smtp_from" type="email" maxlength="95"></label></div>
+   <div class="pair"><label>Gebruikersnaam<input name="smtp_username" maxlength="95"></label><label>SMTP-wachtwoord<input name="smtp_password" type="password" maxlength="95" autocomplete="new-password" placeholder="Leeg laten om te behouden"></label></div>
+   <p>Gebruik deze pagina alleen op een vertrouwd netwerk. Aanmelden bij de mailserver vereist TLS. Vul het wachtwoord opnieuw in als je van server of gebruiker wisselt.</p>
+   <div class="pair"><button>Instellingen opslaan</button><button class="light" type="button" id="test">Testmail versturen</button></div>
+  </fieldset><output></output>
+ </form>
+</details>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const put=(id,t)=>{byId(id).textContent=t};
+const fmt=(n,d,u)=>Number.isFinite(n)?n.toFixed(d).replace('.',',')+' '+u:'—';
+const levels=byId('levels'), fields=levels.elements, settings=byId('settings');
+const messages={
+ waiting:['Meting starten','Wachten op de eerste geldige meting.'],
+ offline:['Meetmodule offline','Er komt geen nieuw ESP-NOW-bericht binnen. Controleer de voeding en het bereik.'],
+ adc_error:['ADC-fout','De meetmodule kan GPIO3 niet gekalibreerd uitlezen.'],
+ current_low:['Lusstroom te laag','Controleer de sensorvoeding, de aansluitingen en de kabel op onderbrekingen.'],
+ current_high:['Lusstroom te hoog','Controleer de sensor, de bedrading en de meetweerstanden.'],
+ gateway:['Gateway niet bereikbaar','Controleer de verbinding met de gateway.']
+};
+const WIFI_GRACE_MS=60000;
+let offlineTimer=null,lastUpdate=null;
+function missingStatus(started){
+ if(offlineTimer!==null)return;
+ if(measuring){measuring=null;report(levels,'IJking onderbroken. Probeer opnieuw zodra de verbinding hersteld is.')}
+ const hasAlarm=byId('state').dataset.kind==='bad';
+ const stamp=lastUpdate?.toLocaleTimeString('nl-BE',{hour12:false});
+ put('network','Opnieuw verbinden…');
+ byId('network').dataset.kind='wait';
+ if(!hasAlarm){put('state','Wachten op meting');byId('state').dataset.kind='wait'}
+ put('note',stamp?'Laatste update om '+stamp+'. De getoonde gegevens zijn niet actueel.':'Wachten op de eerste meting.');
+ for(const id of ['ma','mv','radio','wifiSignal'])put(id,'—');
+ // Time a failed browser connection separately from the gateway's own Wi-Fi link.
+ offlineTimer=setTimeout(()=>{
+  put('network',messages.gateway[0]);byId('network').dataset.kind='bad';
+  if(!hasAlarm){
+   put('state',messages.gateway[0]);byId('state').dataset.kind='bad';
+   put('reading','—');byId('bar').style.width='0%';
+   put('note',messages.gateway[1]);
+  }
+ },Math.max(0,WIFI_GRACE_MS-(performance.now()-started)));
+}
+let measuring=null;
+function takeSample(s){
+ if(!measuring)return;
+ const m=measuring;
+ const fail=t=>{measuring=null;report(levels,t)};
+ if(s.low_pending)return report(levels,'Wachten op een geldige meting…');
+ if(s.sensor_status!=='ok'||!Number.isFinite(s.adc_mv)||!Number.isInteger(s.seq))
+  return fail('Meting gestopt. Controleer het sensorsignaal.');
+ if(m.seq!==undefined && (s.seq<=m.seq || s.seq-m.seq>6))
+  return fail('Meting onderbroken. Probeer opnieuw met een stabiele verbinding.');
+ m.seq=s.seq;
+ m.values.push(Math.round(s.adc_mv*1000));
+ if(m.values.length<10)return report(levels,'Meten… '+m.values.length+' van 10');
+ if(Math.max(...m.values)-Math.min(...m.values)>10000)
+  return fail('Te veel variatie. Wacht tot het water stilstaat en probeer opnieuw.');
+ const uv=Math.round(m.values.reduce((a,b)=>a+b,0)/10);
+ const zero=m.height===0?uv:m.zero;
+ const full=m.height===0?uv+m.slope:zero+Math.round((uv-zero)*m.span/m.height);
+ if(zero<120000||zero>220000||full<250000||full>950000||full-zero<100000)
+  return fail('Ongeldig ijkpunt. Controleer hoogte, meetbereik en bedrading.');
+ fields.empty_mv.value=zero/1000;fields.full_mv.value=full/1000;
+ measuring=null;
+ report(levels,'Gemiddeld '+fmt(uv/1000,3,'mV')+'. Controleer beide waarden en sla de peilinstellingen op.');
+}
+function show(s){
+ clearTimeout(offlineTimer);offlineTimer=null;
+ lastUpdate=new Date();
+ takeSample(s);
+ const status=s.sensor_status, valid=status==='ok', alarm=valid && s.water_alarm;
+ if(typeof s.bedroom==='boolean'){
+  byId('voiceHelp').hidden=!s.bedroom;
+  for(const box of settings.querySelectorAll('[type=checkbox]'))box.closest('label').hidden=s.bedroom;
+ }
+ const rising=valid && s.rise_enabled && s.rising;
+ const range=alarm?'Het peil ligt in de alarmzone.':rising?'Het waterpeil neemt toe.':'Meetbereik van 0 tot 100 cm.';
+ const message=messages[status] || [alarm?'Hoog water':rising?'Waterpeil stijgt':'Meting actief',range];
+ put('state',message[0]);byId('state').dataset.kind=status==='waiting'?'wait':valid&&!alarm&&!rising?'good':'bad';
+ const cm=valid&&Number.isFinite(s.level_mm)?s.level_mm/10:null;
+ put('note',valid&&s.low_pending?'Laatste geldige meting.':message[1]);put('reading',fmt(cm,1,'cm'));
+ byId('bar').style.width=(cm??0)+'%';byId('bar').classList.toggle('high',alarm||rising);
+ put('ma',fmt(s.current_ma,2,'mA'));put('mv',fmt(s.adc_mv,2,'mV'));
+ put('radio',s.espnow_online?fmt(s.rssi,0,'dBm'):status==='gateway'?'—':'Offline');
+ put('wifiSignal',s.wifi_connected?fmt(s.wifi_rssi,0,'dBm'):'—');
+ if(status==='gateway'){put('network','Geen verbinding');return}
+ byId('network').dataset.kind=s.wifi_fault?'bad':'';
+ put('network',s.wifi_connected?'Wifi · '+s.ssid:s.wifi_pending?'Wifi opnieuw verbinden…':
+  s.wifi_fault?'Thuiswifi niet verbonden':s.ap_running?'Setupnetwerk actief':'Wifi niet ingesteld');
+ byId('mark').hidden=false;byId('mark').style.left=s.trip_cm+'%';
+ put('limit','Alarm vanaf '+s.trip_cm+' cm · uit bij '+s.reset_cm+' cm');
+ if(levels.querySelector('fieldset').disabled){
+  fields.rise_enabled.checked=!!s.rise_enabled;
+  for(const name of ['trip_cm','reset_cm']) fields[name].value=s[name];
+  fields.empty_mv.value=s.empty_uv/1000;fields.full_mv.value=s.full_uv/1000;
+  levels.querySelector('fieldset').disabled=false;
+ }
+}
+async function request(path,data){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),3500);
+ try{
+  const opts={cache:'no-store',signal:controller.signal};
+  if(data){opts.method='POST';opts.body=data}
+  const response=await fetch('/api/'+path,opts);
+  if(!response.ok)throw Error(await response.text());
+  return data?await response.text():await response.json();
+ }finally{clearTimeout(timer)}
+}
+async function poll(){
+ const started=performance.now();
+ try{show(await request('status'))}catch{missingStatus(started)}
+ setTimeout(poll,1000);
+}
+function report(form,text){form.querySelector('output').textContent=text}
+function submit(form,save){
+ form.onsubmit=async e=>{
+  e.preventDefault();report(form,'Opslaan…');
+  try{await save(new URLSearchParams(new FormData(form)));report(form,'Opgeslagen.')}
+  catch(err){report(form,err.message||'Opslaan mislukt.')}
+ }
+}
+levels.oninput=()=>{if(measuring){measuring=null;report(levels,'Meting gestopt wegens gewijzigde invoer.')}};
+byId('calibrate').onclick=()=>{
+ const raw=byId('reference').value.trim().replace(',','.');
+ const height=Number(raw),span=Number(fields.span_cm.value);
+ if(!/^[0-9]+([.][0-9]+)?$/.test(raw)||!Number.isFinite(height)||height>span||!fields.span_cm.checkValidity())
+  return report(levels,'Vul een hoogte in van 0 tot het ingestelde meetbereik.');
+ if(!fields.empty_mv.checkValidity()||!fields.full_mv.checkValidity())
+  return report(levels,'Controleer eerst de twee spanningen.');
+ const zero=Math.round(Number(fields.empty_mv.value)*1000);
+ measuring={height,span,zero,slope:Math.round(Number(fields.full_mv.value)*1000)-zero,values:[]};
+ report(levels,'Meten… Houd de sonde stil.');
+};
+fields.trip_cm.onchange=()=>{
+ const trip=fields.trip_cm.valueAsNumber;
+ if(trip>=1&&trip<=100&&fields.reset_cm.valueAsNumber>=trip){
+   fields.reset_cm.value=Math.max(0,trip-5);
+   report(levels,'Uitschakelgrens verlaagd. Controleer beide waarden voor het opslaan.');
+ }
+};
+submit(levels,async data=>{
+ data.set('rise_enabled',fields.rise_enabled.checked?'1':'0');
+ if(measuring)throw Error('Wacht tot de meting voltooid is.');
+ if(+fields.reset_cm.value>=+fields.trip_cm.value)throw Error('Kies een lagere grens om het alarm uit te schakelen.');
+ for(const k of ['empty','full']){
+  data.set(k+'_uv',Math.round(Number(data.get(k+'_mv'))*1000));data.delete(k+'_mv');
+ }
+ if(Number(data.get('full_uv'))-Number(data.get('empty_uv'))<100000)throw Error('Controleer de ijkpunten.');
+ await request('level',data);
+ show(await request('status'));
+});
+async function networks(){
+ const list=byId('list');
+ try{
+  const {networks:ssids}=await request('networks');
+  list.replaceChildren();if(!ssids.length)list.textContent='Geen opgeslagen netwerken.';
+  for(const ssid of ssids){
+   const line=document.createElement('div'),b=document.createElement('button');
+   line.className='line';line.textContent=ssid;b.textContent='Verwijder';b.className='light';
+   b.onclick=async()=>{try{await request('networks/delete',new URLSearchParams({ssid}));await networks()}
+    catch(e){report(byId('wifi'),e.message)}};
+   line.append(b);list.append(line);
+  }
+ }catch{list.textContent='Netwerken ophalen mislukt.'}
+}
+submit(byId('wifi'),async data=>{await request('networks/add',data);byId('wifi').reset();await networks()});
+async function loadSettings(){
+ try{
+  const config=await request('config');
+  for(const input of settings.querySelectorAll('[name]')){
+   if(input.type==='checkbox')input.checked=!!config[input.name];
+   else if(input.type!=='password')input.value=config[input.name]??'';
+  }
+  settings.querySelector('fieldset').disabled=false;
+ }catch{report(settings,'Instellingen ophalen mislukt. Vernieuw de pagina.')}
+}
+submit(settings,async data=>{
+ for(const box of settings.querySelectorAll('[type=checkbox]'))data.set(box.name,box.checked?'1':'0');
+ if(!data.get('smtp_password'))data.delete('smtp_password');
+ await request('settings',data);settings.elements.smtp_password.value='';
+});
+byId('test').onclick=async()=>{
+ try{await request('email/test',new URLSearchParams());report(settings,'Testmail in de wachtrij geplaatst.')}
+ catch(e){report(settings,e.message)}
+};
+poll();networks();loadSettings();
+</script>
+</body>
+</html>
