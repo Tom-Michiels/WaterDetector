@@ -95,13 +95,13 @@ page(1, 'Montage en gebruik', 'Waterpeil meten en alarm slaan',
      'Een draadloze sensor bij het water en een gateway met Vlaamse spraak in de slaapkamer.')
 pic(tmp/'overzicht.png', 32, 120, W-64, 101)
 for x, name, title, desc in [
-        (32, 'sensor', 'Sensor  /  ESP32-C3', '2  Schema     ·     3  Soldeerplan     ·     4  Montage en boormal'),
+        (32, 'sensor', 'Sensor  /  ESP32-C3 en TL-136', '2  Schema     ·     3  Soldeerplan     ·     4  Montage en boormal'),
         (431, 'gateway', 'Gateway  /  ESP32-S3', '5  Schema     ·     6  Montage     ·     7  Gebruik     ·     8  IJking')]:
     pic(name+'/renders/dicht.png', x, 239, 378, 207)
     text(x+189, 471, title, 17, ink, 'B', 'center')
     text(x+189, 491, desc, 11, soft, 'R', 'center')
 rect(32, 513, W-64, 44)
-text(46, 531, 'Houd beide kastjes droog. Alleen de sonde hoort in het water.', 11.5, blue, 'B')
+text(46, 531, 'De TL-136 heeft een kabel van 5 m. Alleen de sonde gaat in het water. Houd beide kastjes droog.', 11.5, blue, 'B')
 text(46, 548, 'Controleer de hoogtes met een meetlat. Gebruik bij risico op schade ook een onafhankelijke waarschuwing.', 10.5)
 c.showPage()
 
@@ -164,7 +164,9 @@ page(4, 'Sensor   /   Montage', 'De wandbehuizing monteren',
      'Bak 116 × 78 × 26 mm zonder lipjes. Met het deksel is de sensor 30 mm hoog. De lipjes maken hem 110 mm breed.')
 pic('sensor/renders/bovenaanzicht.png', 32, 121, 366, 207)
 pic('sensor/renders/step_up.png', 410, 121, 199, 144)
-pic('sensor/renders/bak.png', 613, 121, 197, 144)
+pic('sensor/renders/sonde.png', 613, 121, 197, 104)
+text(712, 241, 'Meetkop van de TL-136', 11, ink, 'B', 'center')
+text(712, 257, 'Sonde 108 mm × Ø 28 mm', 10, soft, 'R', 'center')
 block(420, 286, 382, 'Pinnen onder de step-up', 'De print rust op twee rails. Tussen de rails blijft 34 × 15 × 6 mm ruimte voor de soldeerpennen van de trimmer.')
 block(32, 355, 366, '1   Plaats acht ruthex RX-M3×5,7-inserts',
       'De gaten zijn Ø 4,0 mm en 7 mm diep. Plaats vier inserts in de hoeken, twee in de printsteunen en twee in de klemvoet.')

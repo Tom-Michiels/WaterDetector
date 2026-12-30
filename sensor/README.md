@@ -4,9 +4,15 @@
 
 De sensor meet de stroom door de [TL-136](https://www.amazon.de/dp/B089M4RZ45). Hij verstuurt de gemeten spanning en status elke halve seconde via ESP-NOW. De gateway rekent die spanning om naar centimeters. Installeer alleen de sonde in het water. De geprinte behuizing moet droog blijven.
 
-| Wandmodel, 116 × 78 × 30 mm zonder lipjes | Binnenkant met twee binders en kabelklem |
+[![Sensor met de aangesloten TL-136 en de volledige kabel opgerold naast het kastje](renders/dicht.png)](renders/dicht.png)
+
+De [maattekening van de TL-136](https://www.amazon.de/dp/B089M4RZ45) geeft een lengte van 108 mm en een diameter van 28 mm voor de rvs-sonde. Het model toont de opgegeven 5 m kabel opgerold naast de behuizing. De mantel is gemodelleerd op de gemeten Ø 7,2 mm. De bak met deksel meet 116 × 78 × 30 mm zonder lipjes.
+
+| [Binnenkant en sonde](renders/open.png) | [Volledige set van boven](renders/sonde_bovenaanzicht.png) |
 |:---:|:---:|
-| ![Gesloten sensor](renders/dicht.png) | ![Plaatsing in de bak](renders/bovenaanzicht.png) |
+| ![Open behuizing met de kabel vast in de klem en de sonde ervoor](renders/open.png) | ![Opgerolde kabel tussen TL-136 en sensorbak](renders/sonde_bovenaanzicht.png) |
+
+[Detail van de meetkop](renders/sonde.png) · [Bedrading en kabelklem](renders/bovenaanzicht.png) · [Blender-script voor de renders](cad/render.py)
 
 ## Onderdelen
 
@@ -14,7 +20,7 @@ De sensor meet de stroom door de [TL-136](https://www.amazon.de/dp/B089M4RZ45). 
 |---:|---|---|
 | 1 | ESP32-C3 SuperMini | 22,8 × 18,2 mm, USB-C |
 | 1 | Step-up | 5 V naar 24 V, 37,5 × 18 mm |
-| 1 | TL-136 | Tweedraads zender, 4–20 mA, kabel Ø 7,2 mm |
+| 1 | TL-136 | Tweedraads zender, 4–20 mA, kabel 5 m × Ø 7,2 mm |
 | 1 | uPesy Mini v1 | 51,05 × 38,35 mm, gaten 30,48 mm hart op hart |
 | 1 elk | R1, R2 en R3 | 470 Ω / 0,5 W, 10 kΩ / 0,25 W en 1 kΩ / 0,25 W, tolerantie 1% |
 | 1 | C1 | 100 nF keramisch, zo dicht mogelijk bij GPIO3 |

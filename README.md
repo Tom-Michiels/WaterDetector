@@ -6,8 +6,8 @@ WaterDetector meet het waterpeil van **0 tot 100 cm** en waarschuwt met licht en
 
 | [Sensor · ESP32-C3](sensor/README.md) | [Gateway · ESP32-S3](gateway/README.md) |
 |:---:|:---:|
-| [![Sensor in witte wandbehuizing met blauw-wit deksel, USB-C en sondekabel](sensor/renders/dicht.png)](sensor/renders/dicht.png) | [![Gateway met luidspreker, twee leds en drukknop op het nachtkastje](gateway/renders/dicht.png)](gateway/renders/dicht.png) |
-| Leest de TL-136 uit en verstuurt elke halve seconde een meting. | Bewaakt het peil, spreekt alarmen uit en verzorgt de webpagina. |
+| [![Sensor met de rvs-sonde TL-136, opgerolde kabel van 5 m en blauw-wit deksel](sensor/renders/dicht.png)](sensor/renders/dicht.png) | [![Gateway met luidspreker, twee leds en drukknop op het nachtkastje](gateway/renders/dicht.png)](gateway/renders/dicht.png) |
+| De TL-136 hangt aan 5 m kabel. De C3 verstuurt elke halve seconde een meting. | Bewaakt het peil, spreekt alarmen uit en verzorgt de webpagina. |
 
 ![Van TL-136 via de C3 en ESP-NOW naar de S3 en het dashboard](docs/overzicht.svg)
 
@@ -53,12 +53,18 @@ Bij een diepte van **20 cm** gaf de gateway na het ijken gemiddeld **19,98 cm** 
 
 | Sensor | Gateway |
 |:---:|:---:|
-| [![Open sensor met step-up, ESP32-C3, gaatjesprint en kabelklem](sensor/renders/open.png)](sensor/renders/bovenaanzicht.png) | [![Open gateway met ESP32-S3, versterker en luidsprekerbeugel](gateway/renders/open.png)](gateway/renders/open.png) |
-| [Onderdelen en montage](sensor/README.md) · [Bovenaanzicht](sensor/renders/bovenaanzicht.png) | [Onderdelen en montage](gateway/README.md) · [USB-zijde](gateway/renders/usb.png) |
+| [![Open sensor met kabelklem, 5 m opgerolde kabel en de aangesloten TL-136](sensor/renders/open.png)](sensor/renders/open.png) | [![Open gateway met ESP32-S3, versterker en luidsprekerbeugel](gateway/renders/open.png)](gateway/renders/open.png) |
+| [Onderdelen en montage](sensor/README.md) · [Binnenkant](sensor/renders/bovenaanzicht.png) · [Volledige set](sensor/renders/sonde_bovenaanzicht.png) | [Onderdelen en montage](gateway/README.md) · [USB-zijde](gateway/renders/usb.png) |
 
 De renders tonen de mechanische plaatsing. Gebruik de schema’s hieronder voor de elektrische verbindingen. Klik op een schema om in te zoomen.
 
 ## Aansluitschema van de sensor
+
+| [Meetkop van de TL-136](sensor/renders/sonde.png) | [Aansluiting in de sensorbak](sensor/renders/bovenaanzicht.png) |
+|:---:|:---:|
+| [![De openingen in de afgeschuinde rvs-meetkop](sensor/renders/sonde.png)](sensor/renders/sonde.png) | [![De kabel loopt door de wand naar de blauwe kabelklem](sensor/renders/bovenaanzicht.png)](sensor/renders/bovenaanzicht.png) |
+
+Alleen de sonde gaat in het water. De kabel loopt naar de droge wandbehuizing. De blauwe klem houdt de buitenmantel vast. Houd het ontluchtingskanaal in de kabel vrij.
 
 [![Sensor met USB-voeding, 24 V step-up, TL-136, weerstanden en 100 nF op GPIO3](sensor/schema.svg)](sensor/schema.svg)
 
