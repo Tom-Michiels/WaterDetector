@@ -5,7 +5,7 @@
 static level_result_t sample(low_current_filter_t *timer, uint64_t ms,
                              uint32_t uv, level_result_t prev)
 {
-    level_config_t c = level_bedroom();
+    level_config_t c = level_gateway();
     c.empty_uv = 152380;
     c.full_uv = 506500;
     return filter_low_current(timer, ms, level_evaluate(c, true, uv, prev.alarm), prev);

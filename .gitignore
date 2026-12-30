@@ -21,12 +21,15 @@ sdkconfig.old
 *.elf
 *.map
 *.bin
-!bedroom_node/spraak.bin
-!Firmware/*/*_node.bin
-!Firmware/*/bootloader/bootloader.bin
-!Firmware/*/partition_table/partition-table.bin
+!gateway/spraak.bin
+!sensor/firmware/sensor.bin
+!gateway/firmware/gateway.bin
+!*/firmware/bootloader/bootloader.bin
+!*/firmware/partition_table/partition-table.bin
 
-# Independent prototype, obsolete build and private local settings
+# Private local material and a separate, unrelated prototype
+/.lokaal/
 /enclosure_v3/
-/gateway_node/main/gateway_main.c
-/WaterDetector_vorige_print_42mm.3mf
+/gateway_node/
+/sensor_node/
+/bedroom_node/

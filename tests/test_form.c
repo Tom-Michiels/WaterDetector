@@ -1,4 +1,4 @@
-#include "../gateway_node/main/form.h"
+#include "../gateway/main/form.h"
 #include <assert.h>
 #include <stdio.h>
 

@@ -1,10 +1,14 @@
+[WaterDetector](../../README.md) / [Testoverzicht](../../docs/controle.md)
+
 # IJking en controle met 20 cm water
 
 **Op 20 cm gaf de gateway gemiddeld 20,0 cm aan.** Bij alle 67 gecontroleerde berichten na de ijking stond het hoogwateralarm aan. Na het uitnemen ging het uit. De droge meting komt soms onder de stroomgrens. Daarom is de ijking voorlopig.
 
+![Peil met één ijking voor de hele proef](../../docs/peilproef.svg)
+
 ![Verloop van de spanning voor, tijdens en na de proef op 20 cm](verloop.svg)
 
-## Instellingen op het S3-slaapkamerstation
+## Instellingen op de gateway
 
 | Referentie | Gemiddelde op GPIO3 | Onderbouwing |
 | --- | ---: | --- |
@@ -14,7 +18,7 @@
 
 De eerste 20 seconden na het onderdompelen zijn overgeslagen. De helling is (223,204 − 152,380) / 20 = 3,5412 mV per cm. Het meetpunt van de sonde bepaalt de diepte. De schaal loopt van 0 tot 100 cm. Het bereik boven 20 cm is nog niet fysiek gecontroleerd.
 
-De S3 heeft via de instellingen-API de waarden `empty_uv=152380`, `full_uv=506500`, `span_cm=100`, `trip_cm=15` en `reset_cm=10` in NVS opgeslagen. De status-API bevestigde alle waarden. De grenzen zijn aanpasbaar via **Hoogwateralarm en kalibratie**. Bij deze proef stond de afzonderlijke waarschuwing voor snel stijgend water nog aan. In de nieuwe firmware staat deze standaard uit. Voor deze herijking hoefde geen van beide borden nieuwe firmware te krijgen. Bij het wissen van NVS komen de oudere beginwaarden uit [de firmware](../../common/water_level.h) terug.
+De S3 heeft via de instellingen-API de waarden `empty_uv=152380`, `full_uv=506500`, `span_cm=100`, `trip_cm=15` en `reset_cm=10` in NVS opgeslagen. De status-API bevestigde alle waarden. De grenzen zijn aanpasbaar via **Hoogwateralarm en kalibratie**. Bij deze proef stond de afzonderlijke waarschuwing voor snel stijgend water nog aan. In de nieuwe firmware staat deze standaard uit. Voor deze herijking hoefde geen van beide borden nieuwe firmware te krijgen. De [huidige gatewayfirmware](../../common/water_level.h) gebruikt deze ijking ook bij een eerste start zonder opgeslagen instellingen.
 
 ## Controle met de twee ESP32’s
 
@@ -52,4 +56,4 @@ Controleer bij de volgende proef het droge signaal met de sonde in haar vaste po
 
 De meetreeks hierboven is opgenomen vóór de invoering van de wachttijd. De [automatische test](../test_alarm_filter.c) voert dezelfde 562 droge meetberichten van 7774 tot en met 8335 opnieuw door de [stroomcontrole](../../common/level_filter.h), met 500 ms per bericht. Van de 52 periodes onder de stroomgrens zijn er 51 korter dan drie seconden. Alleen de langere dip leidt tot een melding, bij pakket 8091. Pakket 8096 herstelt de normale toestand. Dit is een herberekening met de bestaande meetgegevens.
 
-De [softwarecontrole](../../docs/Review.md) beschrijft ook de controle van de geïnstalleerde S3. De [controlesommen](firmware.sha256) horen bij de huidige meegeleverde firmware van de meetmodule en de slaapkamergateway.
+Zie [softwarecontrole](../../docs/controle.md) en de [actuele controlesommen](../../docs/firmware.sha256) voor de meegeleverde firmware.

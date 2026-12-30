@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+set(IDF_TARGET "esp32c3" CACHE STRING "Target for the sensor")
+if(NOT IDF_TARGET STREQUAL "esp32c3")
+    message(FATAL_ERROR "WaterDetector sensor requires esp32c3")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(sensor)

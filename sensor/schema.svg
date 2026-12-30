@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1485 1050" role="img" aria-labelledby="name description"><title id="name">Sensor  /  ESP32-C3</title><desc id="description">De TL-136 stuurt een lusstroom van 4–20 mA. De spanningsdeler levert het meetsignaal voor GPIO3.</desc>
+<rect x="0" y="0" width="1485" height="1050" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="56" y="44" width="32" height="32" rx="8" fill="#1659BB" stroke="none" stroke-width="2"/>
+<path fill="#fff" d="M72 48 C68 56 63 58 64 64 A8 8 0 0 0 80 64 C81 58 76 56 72 48"/>
+<text x="102" y="68" fill="#122F4C" font-size="24" font-weight="700" text-anchor="start">WaterDetector</text>
+<text x="1429" y="67" fill="#1659BB" font-size="19" font-weight="700" text-anchor="end">AANSLUITSCHEMA    /    01   SENSOR</text>
+<polyline points="56,94 1429,94" fill="none" stroke="#C4D5E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="150" fill="#122F4C" font-size="44" font-weight="700" text-anchor="start">Sensor  /  ESP32-C3</text>
+<text x="56" y="189" fill="#46627C" font-size="23" font-weight="400" text-anchor="start">De TL-136 stuurt een lusstroom van 4–20 mA. De spanningsdeler levert het meetsignaal voor GPIO3.</text>
+<rect x="64" y="244" width="298" height="485" rx="18" fill="#FFFFFF" stroke="#C4D5E4" stroke-width="2"/>
+<rect x="65.5" y="245.5" width="295" height="80" rx="17" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<rect x="65.5" y="304" width="295" height="22" rx="0" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<text x="213.0" y="280" fill="#122F4C" font-size="24" font-weight="700" text-anchor="middle">ESP32-C3</text>
+<text x="213.0" y="308" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">USB-C  ·  5 V</text>
+<rect x="590" y="244" width="290" height="224" rx="18" fill="#FFFFFF" stroke="#C4D5E4" stroke-width="2"/>
+<rect x="591.5" y="245.5" width="287" height="80" rx="17" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<rect x="591.5" y="304" width="287" height="22" rx="0" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<text x="735.0" y="280" fill="#122F4C" font-size="24" font-weight="700" text-anchor="middle">Step-up</text>
+<text x="735.0" y="308" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">5 V naar 24 V</text>
+<rect x="1155" y="244" width="261" height="224" rx="18" fill="#FFFFFF" stroke="#C4D5E4" stroke-width="2"/>
+<rect x="1156.5" y="245.5" width="258" height="80" rx="17" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<rect x="1156.5" y="304" width="258" height="22" rx="0" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<text x="1285.5" y="280" fill="#122F4C" font-size="24" font-weight="700" text-anchor="middle">TL-136</text>
+<text x="1285.5" y="308" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">Tweedraads sonde</text>
+<polyline points="362,367 590,367" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="362" cy="367" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="342" y="374" fill="#BE343D" font-size="21" font-weight="700" text-anchor="end">5V / VBUS</text>
+<circle cx="590" cy="367" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="610" y="374" fill="#BE343D" font-size="21" font-weight="700" text-anchor="start">IN+</text>
+<polyline points="362,430 590,430" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="362" cy="430" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="342" y="437" fill="#122F4C" font-size="21" font-weight="700" text-anchor="end">GND</text>
+<circle cx="590" cy="430" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="610" y="437" fill="#122F4C" font-size="21" font-weight="700" text-anchor="start">IN−</text>
+<polyline points="880,367 1155,367" fill="none" stroke="#B8530C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="880" cy="367" r="8" fill="#B8530C" stroke="none" stroke-width="3"/>
+<text x="860" y="374" fill="#B8530C" font-size="21" font-weight="700" text-anchor="end">OUT+</text>
+<circle cx="1155" cy="367" r="8" fill="#B8530C" stroke="none" stroke-width="3"/>
+<text x="1175" y="374" fill="#B8530C" font-size="21" font-weight="700" text-anchor="start">+</text>
+<text x="1015" y="346" fill="#B8530C" font-size="22" font-weight="700" text-anchor="middle">24 V</text>
+<polyline points="880,430 941,430 941,496 487,496 487,430" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="487" cy="430" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<circle cx="880" cy="430" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="860" y="437" fill="#122F4C" font-size="21" font-weight="700" text-anchor="end">OUT−</text>
+<polyline points="487,496 487,519" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="487" cy="496" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<polyline points="467,519 507,519" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="474,528 500,528" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="481,537 493,537" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515" y="536" fill="#46627C" font-size="18" font-weight="400" text-anchor="start">GND</text>
+<polyline points="1155,430 1080,430" fill="none" stroke="#00786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1155" cy="430" r="8" fill="#00786D" stroke="none" stroke-width="3"/>
+<text x="1175" y="437" fill="#00786D" font-size="21" font-weight="700" text-anchor="start">−  retour</text>
+<polyline points="1080,430 1080,606" fill="none" stroke="#00786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1080" cy="606" r="8" fill="#00786D" stroke="none" stroke-width="3"/>
+<text x="1101" y="613" fill="#00786D" font-size="21" font-weight="700" text-anchor="start">M  ·  J5</text>
+<polyline points="1080,606 922,606" fill="none" stroke="#00786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="786" y="590" width="136" height="32" rx="2" fill="#FFFFFF" stroke="#122F4C" stroke-width="3"/>
+<text x="854" y="566" fill="#122F4C" font-size="22" font-weight="700" text-anchor="middle">R2   10 kΩ</text>
+<polyline points="786,606 362,606" fill="none" stroke="#1659BB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="362" cy="606" r="8" fill="#1659BB" stroke="none" stroke-width="3"/>
+<text x="342" y="613" fill="#1659BB" font-size="21" font-weight="700" text-anchor="end">GPIO3</text>
+<text x="102" y="613" fill="#46627C" font-size="18" font-weight="400" text-anchor="start">ADC1 · CH3</text>
+<circle cx="651" cy="606" r="6" fill="#1659BB" stroke="none" stroke-width="3"/>
+<text x="650" y="585" fill="#1659BB" font-size="21" font-weight="700" text-anchor="middle">J9</text>
+<text x="87" y="682" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">50 × 32 conversies</text>
+<text x="87" y="709" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">per meting van 400 ms</text>
+<polyline points="1080,606 1080,670" fill="none" stroke="#00786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1065" y="670" width="30" height="98" rx="2" fill="#FFFFFF" stroke="#122F4C" stroke-width="3"/>
+<polyline points="1080,768 1080,814" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1114" y="716" fill="#122F4C" font-size="22" font-weight="700" text-anchor="start">R1   470 Ω</text>
+<text x="1114" y="746" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">0,5 W</text>
+<polyline points="651,606 651,670" fill="none" stroke="#1659BB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="636" y="670" width="30" height="98" rx="2" fill="#FFFFFF" stroke="#122F4C" stroke-width="3"/>
+<polyline points="651,768 651,814" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="685" y="716" fill="#122F4C" font-size="22" font-weight="700" text-anchor="start">R3   1 kΩ</text>
+<text x="685" y="746" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">0,25 W</text>
+<polyline points="451,814 1080,814" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="651" cy="814" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<circle cx="1080" cy="814" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<polyline points="451,606 451,703" fill="none" stroke="#1659BB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="451,717 451,814" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="430,703 472,703" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="430,717 472,717" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="451" cy="606" r="6" fill="#1659BB" stroke="none" stroke-width="3"/>
+<circle cx="451" cy="814" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="483" y="707" fill="#122F4C" font-size="19" font-weight="700" text-anchor="start">C1</text>
+<text x="483" y="732" fill="#46627C" font-size="19" font-weight="400" text-anchor="start">100 nF</text>
+<polyline points="837,814 837,836" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="837" cy="814" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<polyline points="817,836 857,836" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="824,845 850,845" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="831,854 843,854" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="868" y="857" fill="#122F4C" font-size="21" font-weight="700" text-anchor="start">GND  ·  J13</text>
+<text x="65" y="793" fill="#1659BB" font-size="21" font-weight="700" text-anchor="start">C1 bij de ESP32-C3</text>
+<text x="65" y="824" fill="#46627C" font-size="21" font-weight="400" text-anchor="start">Tussen GPIO3 en GND.</text>
+<text x="687" y="658" fill="#122F4C" font-size="20" font-weight="400" text-anchor="start"></text>
+<text x="1158" y="516" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">Controleer + en −</text>
+<text x="1158" y="545" fill="#46627C" font-size="20" font-weight="400" text-anchor="start">op de sonde.</text>
+<text x="854" y="655" fill="#46627C" font-size="19" font-weight="400" text-anchor="middle">0,25 W</text>
+<rect x="56" y="910" width="1373" height="99" rx="14" fill="#FFF5EB" stroke="none" stroke-width="2"/>
+<rect x="56" y="910" width="7" height="99" rx="3" fill="#B8530C" stroke="none" stroke-width="2"/>
+<text x="85" y="949" fill="#B8530C" font-size="23" font-weight="700" text-anchor="start">Stel de step-up eerst los af op 24 V.</text>
+<text x="85" y="982" fill="#122F4C" font-size="21" font-weight="400" text-anchor="start">Verbind alle GND-punten in dit kastje. Houd 24 V en meetpunt M weg van GPIO3. Schakel uit vóór het aansluiten.</text>
+</g></svg>

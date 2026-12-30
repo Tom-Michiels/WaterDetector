@@ -1,5 +1,5 @@
 #pragma once
-#include "bedroom_logic.h"
+#include "gateway_logic.h"
 
 #define LOW_CURRENT_DELAY_MS UINT64_C(3000)
 

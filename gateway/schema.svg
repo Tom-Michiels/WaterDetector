@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1485 1050" role="img" aria-labelledby="name description"><title id="name">Gateway  /  ESP32-S3</title><desc id="description">De gateway ontvangt het peil via ESP-NOW. Hij heeft een eigen 5 V-voeding en geen kabel naar de sensor.</desc>
+<rect x="0" y="0" width="1485" height="1050" rx="0" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="56" y="44" width="32" height="32" rx="8" fill="#1659BB" stroke="none" stroke-width="2"/>
+<path fill="#fff" d="M72 48 C68 56 63 58 64 64 A8 8 0 0 0 80 64 C81 58 76 56 72 48"/>
+<text x="102" y="68" fill="#122F4C" font-size="24" font-weight="700" text-anchor="start">WaterDetector</text>
+<text x="1429" y="67" fill="#1659BB" font-size="19" font-weight="700" text-anchor="end">AANSLUITSCHEMA    /    02   GATEWAY</text>
+<polyline points="56,94 1429,94" fill="none" stroke="#C4D5E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="150" fill="#122F4C" font-size="44" font-weight="700" text-anchor="start">Gateway  /  ESP32-S3</text>
+<text x="56" y="189" fill="#46627C" font-size="23" font-weight="400" text-anchor="start">De gateway ontvangt het peil via ESP-NOW. Hij heeft een eigen 5 V-voeding en geen kabel naar de sensor.</text>
+<rect x="64" y="229" width="290" height="645" rx="18" fill="#FFFFFF" stroke="#C4D5E4" stroke-width="2"/>
+<rect x="65.5" y="230.5" width="287" height="80" rx="17" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<rect x="65.5" y="289" width="287" height="22" rx="0" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<text x="209.0" y="265" fill="#122F4C" font-size="24" font-weight="700" text-anchor="middle">ESP32-S3</text>
+<text x="209.0" y="293" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">USB-C  ·  5 V</text>
+<rect x="839" y="229" width="283" height="359" rx="18" fill="#FFFFFF" stroke="#C4D5E4" stroke-width="2"/>
+<rect x="840.5" y="230.5" width="280" height="80" rx="17" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<rect x="840.5" y="289" width="280" height="22" rx="0" fill="#EAF3FF" stroke="none" stroke-width="2"/>
+<text x="980.5" y="265" fill="#122F4C" font-size="24" font-weight="700" text-anchor="middle">MAX98357A</text>
+<text x="980.5" y="293" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">I²S-versterker</text>
+<polyline points="354,337 839,337" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="337" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="334" y="344" fill="#BE343D" font-size="21" font-weight="700" text-anchor="end">5V / VBUS</text>
+<circle cx="839" cy="337" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="859" y="344" fill="#BE343D" font-size="21" font-weight="700" text-anchor="start">VIN</text>
+<polyline points="354,429 839,429" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="429" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="334" y="436" fill="#122F4C" font-size="21" font-weight="700" text-anchor="end">GND</text>
+<circle cx="839" cy="429" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="859" y="436" fill="#122F4C" font-size="21" font-weight="700" text-anchor="start">GND</text>
+<polyline points="354,475 839,475" fill="none" stroke="#1659BB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="475" r="8" fill="#1659BB" stroke="none" stroke-width="3"/>
+<text x="334" y="482" fill="#1659BB" font-size="21" font-weight="700" text-anchor="end">GPIO4</text>
+<circle cx="839" cy="475" r="8" fill="#1659BB" stroke="none" stroke-width="3"/>
+<text x="859" y="482" fill="#1659BB" font-size="21" font-weight="700" text-anchor="start">BCLK</text>
+<polyline points="354,518 839,518" fill="none" stroke="#00786D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="518" r="8" fill="#00786D" stroke="none" stroke-width="3"/>
+<text x="334" y="525" fill="#00786D" font-size="21" font-weight="700" text-anchor="end">GPIO5</text>
+<circle cx="839" cy="518" r="8" fill="#00786D" stroke="none" stroke-width="3"/>
+<text x="859" y="525" fill="#00786D" font-size="21" font-weight="700" text-anchor="start">LRC / WS</text>
+<polyline points="354,561 839,561" fill="none" stroke="#644BB5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="561" r="8" fill="#644BB5" stroke="none" stroke-width="3"/>
+<text x="334" y="568" fill="#644BB5" font-size="21" font-weight="700" text-anchor="end">GPIO6</text>
+<circle cx="839" cy="561" r="8" fill="#644BB5" stroke="none" stroke-width="3"/>
+<text x="859" y="568" fill="#644BB5" font-size="21" font-weight="700" text-anchor="start">DIN</text>
+<polyline points="444,337 444,376" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="444,390 444,429" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="423,376 465,376" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="423,390 465,390" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="444" cy="337" r="6" fill="#BE343D" stroke="none" stroke-width="3"/>
+<circle cx="444" cy="429" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="416" y="367" fill="#BE343D" font-size="19" font-weight="700" text-anchor="start">+</text>
+<text x="476" y="380" fill="#122F4C" font-size="19" font-weight="700" text-anchor="start">C1</text>
+<text x="476" y="405" fill="#46627C" font-size="19" font-weight="400" text-anchor="start">470 µF / 10 V</text>
+<polyline points="660,337 660,376" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="660,390 660,429" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="639,376 681,376" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="639,390 681,390" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="660" cy="337" r="6" fill="#BE343D" stroke="none" stroke-width="3"/>
+<circle cx="660" cy="429" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="692" y="380" fill="#122F4C" font-size="19" font-weight="700" text-anchor="start">C2</text>
+<text x="692" y="405" fill="#46627C" font-size="19" font-weight="400" text-anchor="start">100 nF</text>
+<text x="612" y="307" fill="#46627C" font-size="20" font-weight="700" text-anchor="middle">Voeding en ontkoppeling</text>
+<polyline points="1122,377 1235,377 1235,400.4 1280,400.4" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1122" cy="377" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="1102" y="384" fill="#BE343D" font-size="21" font-weight="700" text-anchor="end">OUT+</text>
+<polyline points="1122,481 1235,481 1235,457.6 1280,457.6" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1122" cy="481" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="1102" y="488" fill="#122F4C" font-size="21" font-weight="700" text-anchor="end">OUT−</text>
+<rect x="1280" y="380" width="34" height="98" rx="3" fill="#F5F8FC" stroke="#122F4C" stroke-width="3"/>
+<polyline points="1313,394 1361,355 1361,503 1313,464" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1280" cy="400.4" r="6" fill="#BE343D" stroke="none" stroke-width="3"/>
+<circle cx="1280" cy="457.6" r="6" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="1314" y="285" fill="#122F4C" font-size="22" font-weight="700" text-anchor="middle">Luidspreker</text>
+<text x="1314" y="316" fill="#46627C" font-size="21" font-weight="400" text-anchor="middle">4 Ω  ·  3 W</text>
+<text x="1314" y="548" fill="#46627C" font-size="18" font-weight="400" text-anchor="middle">Zwevende uitgang</text>
+<polyline points="354,648 567,648" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="648" r="8" fill="#122F4C" stroke="none" stroke-width="3"/>
+<text x="334" y="655" fill="#122F4C" font-size="21" font-weight="700" text-anchor="end">GPIO7</text>
+<polyline points="570,648 634,617" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="569" cy="648" r="7" fill="#FFFFFF" stroke="#122F4C" stroke-width="3"/>
+<circle cx="652" cy="648" r="7" fill="#FFFFFF" stroke="#122F4C" stroke-width="3"/>
+<polyline points="660,648 727,648 727,664" fill="none" stroke="#122F4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="707,664 747,664" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="714,673 740,673" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="721,682 733,682" fill="none" stroke="#122F4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784" y="657" fill="#46627C" font-size="21" font-weight="400" text-anchor="start">Drukknop  ·  normaal open, interne pull-up</text>
+<polyline points="354,710 1281,710" fill="none" stroke="#B8530C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="710" r="8" fill="#B8530C" stroke="none" stroke-width="3"/>
+<text x="334" y="717" fill="#B8530C" font-size="21" font-weight="700" text-anchor="end">3V3</text>
+<polyline points="354,775 600,775" fill="none" stroke="#087245" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="775" r="8" fill="#087245" stroke="none" stroke-width="3"/>
+<text x="334" y="782" fill="#087245" font-size="21" font-weight="700" text-anchor="end">GPIO8</text>
+<rect x="600" y="751" width="373" height="48" rx="10" fill="#F5F8FC" stroke="#C4D5E4" stroke-width="2"/>
+<text x="623" y="782" fill="#087245" font-size="21" font-weight="700" text-anchor="start">Groene led</text>
+<text x="948" y="782" fill="#46627C" font-size="19" font-weight="400" text-anchor="end">interne weerstand</text>
+<text x="580" y="765" fill="#087245" font-size="25" font-weight="700" text-anchor="end">−</text>
+<text x="994" y="765" fill="#087245" font-size="24" font-weight="700" text-anchor="start">+</text>
+<polyline points="973,775 1103,775 1103,710" fill="none" stroke="#B8530C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1103" cy="710" r="6" fill="#B8530C" stroke="none" stroke-width="3"/>
+<polyline points="354,839 600,839" fill="none" stroke="#BE343D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="354" cy="839" r="8" fill="#BE343D" stroke="none" stroke-width="3"/>
+<text x="334" y="846" fill="#BE343D" font-size="21" font-weight="700" text-anchor="end">GPIO9</text>
+<rect x="600" y="815" width="373" height="48" rx="10" fill="#F5F8FC" stroke="#C4D5E4" stroke-width="2"/>
+<text x="623" y="846" fill="#BE343D" font-size="21" font-weight="700" text-anchor="start">Rode led</text>
+<text x="948" y="846" fill="#46627C" font-size="19" font-weight="400" text-anchor="end">interne weerstand</text>
+<text x="580" y="829" fill="#BE343D" font-size="25" font-weight="700" text-anchor="end">−</text>
+<text x="994" y="829" fill="#BE343D" font-size="24" font-weight="700" text-anchor="start">+</text>
+<polyline points="973,839 1281,839 1281,710" fill="none" stroke="#B8530C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1281" cy="710" r="6" fill="#B8530C" stroke="none" stroke-width="3"/>
+<text x="87" y="784" fill="#46627C" font-size="19" font-weight="400" text-anchor="start">Actief laag</text>
+<text x="87" y="845" fill="#46627C" font-size="19" font-weight="400" text-anchor="start">Actief laag</text>
+<rect x="56" y="910" width="1373" height="99" rx="14" fill="#FFF5EB" stroke="none" stroke-width="2"/>
+<rect x="56" y="910" width="7" height="99" rx="3" fill="#B8530C" stroke="none" stroke-width="2"/>
+<text x="85" y="949" fill="#B8530C" font-size="23" font-weight="700" text-anchor="start">Sluit de luidspreker uitsluitend aan op OUT+ en OUT−.</text>
+<text x="85" y="982" fill="#122F4C" font-size="21" font-weight="400" text-anchor="start">Houd beide uitgangen vrij van GND. Plaats C1 en C2 bij VIN. De plus van C1 gaat naar 5 V. Gebruik hier geen 24 V.</text>
+</g></svg>

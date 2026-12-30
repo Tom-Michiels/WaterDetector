@@ -47,7 +47,7 @@ static inline level_config_t level_defaults(void)
                             .trip_pct=90, .reset_pct=85};
 }
 
-// Calibrated dry with this C3 and probe. Keep the nominal slope until the wet test.
+// For local C3 electrical diagnostics only. Height is calculated by the gateway.
 // No automatic zeroing on reboot: the probe may already be submerged.
 static inline level_config_t level_installed(void)
 {
@@ -58,12 +58,13 @@ static inline level_config_t level_installed(void)
     return c;
 }
 
-// Two-point profile. GPIO3 read 152583 uV dry and 192012 uV at 20 cm.
+// Two-point profile. GPIO3 read 152380 uV dry and 223204 uV at 20 cm.
 // Extrapolate linearly to a 100 cm display. The physical probe range is separate.
-static inline level_config_t level_bedroom(void)
+static inline level_config_t level_gateway(void)
 {
-    level_config_t c = level_installed();
-    const uint32_t reference_20cm_uv = 192012;
+    level_config_t c = level_defaults();
+    c.empty_uv = 152380;
+    const uint32_t reference_20cm_uv = 223204;
     c.full_uv = c.empty_uv + 5 * (reference_20cm_uv - c.empty_uv);
     c.span_cm = 100;
     c.trip_pct = 15;   // With a 100 cm span, one stored step is one cm.

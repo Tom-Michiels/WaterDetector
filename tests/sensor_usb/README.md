@@ -1,12 +1,14 @@
+[WaterDetector](../../README.md) / [Testoverzicht](../../docs/controle.md)
+
 # Droogtest van de meetmodule
 
 Dit verslag beschrijft de eerdere RAM-test. Inmiddels zijn beide borden geflasht en is de [draadloze verbinding getest](../espnow/README.md).
 
-**De ESP32-C3 ontvangt een signaal op GPIO3. De huidige meetmethode geeft bij een droge, aangesloten TL-136 geregeld een storingsstatus.** De proef liep via USB op een ESP32-C3 rev. 0.4. De sonde lag volgens de gebruiker in de lucht.
+**De ESP32-C3 ontvangt een signaal op GPIO3. De toen gebruikte korte meetmethode geeft bij een droge, aangesloten TL-136 geregeld een storingsstatus.** De proef liep via USB op een ESP32-C3 rev. 0.4. De sonde lag volgens de gebruiker in de lucht.
 
 ## Resultaten
 
-De C3 gebruikte ADC1, kanaal 3, 6 dB en de kalibratie van ESP-IDF. De eerste test gebruikte rechtstreeks [level_adc.c](../../sensor_node/main/level_adc.c) en [water_level.h](../../common/water_level.h). Elke halve seconde evalueerde de C3 de spanning met de standaardinstellingen. Er traden geen ADC-leesfouten op.
+De C3 gebruikte ADC1, kanaal 3, 6 dB en de kalibratie van ESP-IDF. De eerste test gebruikte rechtstreeks [level_adc.c](../../sensor/main/level_adc.c) en [water_level.h](../../common/water_level.h). Elke halve seconde evalueerde de C3 de spanning met de standaardinstellingen. Er traden geen ADC-leesfouten op.
 
 | Meetreeks | Gemiddelde | Minimum – maximum | Onder 3,6 mA |
 | --- | ---: | ---: | ---: |
@@ -14,7 +16,7 @@ De C3 gebruikte ADC1, kanaal 3, 6 dB en de kalibratie van ESP-IDF. De eerste tes
 | [Tweede minuut, eerste meting van elk tijdvak](vergelijking.csv) | 151,30 mV | 130,81 – 174,72 mV | 35 van 120 |
 | [Tweede minuut, gemiddelde over 400 ms](vergelijking.csv) | 152,58 mV | 149,73 – 154,82 mV | 0 van 120 |
 
-Elke gewone meting is een gemiddelde van 32 ADC-waarden. In de tweede minuut nam de C3 per tijdvak 50 van die metingen, met telkens 8 ms tussen de startmomenten. De laatste twee rijen vergelijken dus dezelfde tijdvakken. De standaardafwijking daalde van 6,88 naar 0,99 mV. De ondergrens bleef gelijk. Dit zijn beoordelingen van de meetwaarden door de software. Er zijn geen alarmmeldingen op de gateway geteld.
+Elke korte meting was een gemiddelde van 32 ADC-waarden. In de tweede minuut nam de C3 per tijdvak 50 van die metingen, met telkens 8 ms tussen de startmomenten. De laatste twee rijen vergelijken dus dezelfde tijdvakken. De standaardafwijking daalde van 6,88 naar 0,99 mV. De ondergrens bleef gelijk. Dit zijn beoordelingen van de meetwaarden door de software. Er zijn geen alarmmeldingen op de gateway geteld.
 
 Het schema geeft bij 4 mA ongeveer 163,91 mV op GPIO3. Het gemiddelde van 152,58 mV komt met de nominale weerstanden overeen met **3,72 mA**. Dat is een berekende stroom. De ESP meet alleen de ingangsspanning. De marge boven de foutgrens van circa 147,5 mV is klein. Geen enkele meting uit de eerste minuut gaf een hoogwateralarm.
 
@@ -27,7 +29,7 @@ Het schema geeft bij 4 mA ongeveer 163,91 mV op GPIO3. Het gemiddelde van 152,58
 
 De gebruiker heeft na de USB-test de volgende spanningen ten opzichte van massa gemeld bij een droge sonde.
 
-| Meetpunt | Multimeter | Nominaal volgens het [schema](../../Waterpeil_V3/Schema_en_montage_V3.pdf) |
+| Meetpunt | Multimeter | Nominaal volgens het [schema](../../sensor/schema.svg) |
 | --- | ---: | ---: |
 | Uitgang step-up | 23,8 V | 24 V |
 | Sensorretour M | 1,7 V | 1,803 V bij 4 mA |
@@ -39,7 +41,7 @@ Bij de nominale weerstandswaarden komt 158 mV overeen met een geschatte lusstroo
 
 **Controle op de opgeslagen gegevens.** Zelfs als we als proef 5,417 mV bij elke korte meting optellen, vallen in de eerste minuut nog 2 van 120 waarden onder de foutgrens en in de tweede minuut 10 van 120. Dit is een rekenproef. Er is geen vaste correctie ingesteld. De gemiddelden over 400 ms gaven in de tweede minuut zonder correctie 0 van 120 onderschrijdingen.
 
-Laat de step-up voorlopig op de huidige instelling. Controleer bij de montage de gemeenschappelijke massa en de 100 nF tussen GPIO3 en massa. Voor de kalibratie zijn een stabiele droge meting en een tweede meting bij een bekende waterhoogte nodig, beide met dezelfde meetmethode. De reactie op waterdruk, de invloed van de ingeschakelde radio en de verbinding met de gateway zijn nog niet getest.
+Bij de latere montage is de 100 nF op GPIO3 bevestigd. De software gebruikt nu de meting over 400 ms. Zie de [tweepuntsijking](../ijking_cm/README.md) voor de latere onderdompeling en controle met beide borden.
 
 ## Herhalen
 

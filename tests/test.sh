@@ -8,6 +8,6 @@ for test in tests/test_*.c; do
     "$tmp/test"
 done
 cc -std=c11 -Wall -Wextra -Werror -Wno-unused-parameter -DCONFIG_IDF_TARGET_ESP32S3=1 \
-    -Itests/monitor -Icommon -Igateway_node/main tests/monitor/gateway.c \
-    gateway_node/main/level_monitor.c -o "$tmp/gateway"
+    -Itests/monitor -Icommon -Igateway/main tests/monitor/gateway.c \
+    gateway/main/level_monitor.c -o "$tmp/gateway"
 "$tmp/gateway"

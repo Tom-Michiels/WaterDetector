@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="154" viewBox="0 0 1180 154" role="img" aria-labelledby="title description">
+<title id="title">Van waterdruk tot gesproken alarm</title>
+<desc id="description">Een TL-136 geeft zijn stroom aan de C3. Die stuurt de meetwaarde via ESP-NOW naar de S3. De S3 bedient de leds en de luidspreker en toont het peil op het lokale dashboard.</desc>
+<rect width="1180" height="154" rx="18" fill="#102f4b"/>
+<g fill="none" stroke="#62d5ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M37 78Q48 70 59 78T81 78T103 78M37 93Q48 85 59 93T81 93T103 93M70 31V52M61 51h18v16H61z"/>
+<g transform="translate(360 54)">
+<rect x="4" y="2" width="46" height="46" rx="7"/><path d="M16 12h22v24H16zM12 -5v7m15 -7v7m15 -7v7M12 48v7m15 -7v7m15 -7v7M-3 10h7m-7 15h7m-7 15h7m46 -30h7m-7 15h7m-7 15h7"/>
+</g>
+<path d="M726 65h13l18 -15v53l-18 -15h-13zM770 65q11 11 0 23M780 55q20 21 0 43"/>
+<rect x="985" y="49" width="41" height="56" rx="6"/><path d="M995 86h21m-21 -10h15m-15 -10h8"/>
+<path stroke="#78b8dd" stroke-width="2.5" d="M230 76h95l-7 -7m7 7-7 7M559 76h129l-7 -7m7 7-7 7M904 76h58l-7 -7m7 7-7 7"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<g font-size="24" font-weight="700" fill="white"><text x="121" y="73">Sonde</text><text x="435" y="73">Sensor</text><text x="808" y="73">Gateway</text><text x="1045" y="73">Peil</text></g>
+<g font-size="19" fill="#c8e5f7"><text x="121" y="101">TL-136</text><text x="435" y="101">ESP32-C3</text><text x="808" y="101">ESP32-S3</text><text x="1045" y="101">0–100 cm</text></g>
+<g text-anchor="middle" font-size="17" font-weight="600" fill="#89dcff"><text x="277" y="58">4–20 mA</text><text x="624" y="58">ESP-NOW</text><text x="933" y="58">Wifi</text></g>
+</g></svg>

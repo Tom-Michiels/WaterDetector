@@ -17,7 +17,7 @@ def build(project, out):
     shutil.copytree(HERE / "main", project / "main")
     for filename in ("CMakeLists.txt", "sdkconfig.defaults"):
         shutil.copyfile(HERE / filename, project / filename)
-    wav = HERE.parents[1] / "bedroom_node" / "spraak" / "00_normaal.wav"
+    wav = HERE.parents[1] / "gateway" / "spraak" / "00_normaal.wav"
     with wave.open(str(wav), "rb") as sound:
         if (sound.getframerate(), sound.getnchannels(), sound.getsampwidth()) != (16000, 1, 2):
             raise SystemExit("Gebruik een mono WAV van 16 kHz, 16 bit.")

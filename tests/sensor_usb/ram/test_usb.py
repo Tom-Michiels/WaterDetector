@@ -20,7 +20,7 @@ def build(kind, folder):
     for name in ['CMakeLists.txt', 'sdkconfig.defaults']:
         shutil.copyfile(HERE / name, folder / name)
     for name in ['level_adc.h', 'level_adc.c']:
-        shutil.copyfile(PROJECT / 'sensor_node' / 'main' / name, main / name)
+        shutil.copyfile(PROJECT / 'sensor' / 'main' / name, main / name)
     shutil.copyfile(PROJECT / 'common' / 'water_level.h', main / 'water_level.h')
     shutil.copyfile(HERE / (kind + '.c'), main / 'sensor_test.c')
     (main / 'CMakeLists.txt').write_text(
